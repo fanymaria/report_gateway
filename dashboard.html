@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Monitoring IoT</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <span class="hamburger" id="hamburgerMenu">☰</span>
+        <span class="title">Dashboard</span>
+        <div class="user-icon">👤</div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon gateway"></div>
+                <div class="stat-value" id="totalDevice">5</div>
+                <div class="stat-label">Total Device</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon online"></div>
+                <div class="stat-value" id="totalOnline">5</div>
+                <div class="stat-label">Gateway Online</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon lasttime"></div>
+                <div class="stat-value timestamp" id="lastUpdate">2025-09-29 14:09:46</div>
+                <div class="stat-label">Last Update</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon offline"></div>
+                <div class="stat-value offline">6</div>
+                <div class="stat-label">Gateway Offline</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gateway Table -->
+    <div class="table-section">
+        <div class="table-header">
+            <div class="table-title">Gateway Table</div>
+        </div>
+
+        <div class="table-controls">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search by ID Sensor, Gateway, Location...">
+            
+            <div class="filter-group">
+                <span class="filter-label">Filter Status:</span>
+                <select class="filter-select" id="filterStatus">
+                    <option value="">All Status...</option>
+                    <option value="ok">OK</option>
+                    <option value="generated">Generated</option>
+                    <option value="pending">Pending</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-label">Start Date:</span>
+                <input type="date" class="filter-select" id="startDate" value="2025-09-29">
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-label">End Date:</span>
+                <input type="date" class="filter-select" id="endDate" value="2025-09-29">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-search" id="btnSearch">Search</button>
+                <button class="btn btn-add" id="btnAdd">Add Data</button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Gateway Name <span class="sort-icon">▼</span></th>
+                        <th onclick="sortTable(1)">Mac <span class="sort-icon">▼</span></th>
+                        <th onclick="sortTable(2)">Status <span class="sort-icon">▼</span></th>
+                        <th onclick="sortTable(3)">Loraa gent <span class="sort-icon">▼</span></th>
+                        <th onclick="sortTable(4)">Monitoring agent <span class="sort-icon">▼</span></th>
+                        <th onclick="sortTable(6)">Project <span class="sort-icon">▼</span></th>
+                        <th onclick="sortTable(7)">Update at <span class="sort-icon">▼</span></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data akan di-generate oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination" id="pagination">
+            <button class="page-btn" onclick="changePage('first')">«</button>
+            <button class="page-btn" onclick="changePage('prev')">‹</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn" onclick="changePage('next')">›</button>
+            <button class="page-btn" onclick="changePage('last')">»</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
